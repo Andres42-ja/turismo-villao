@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turismo Llanero - Descubre los Llanos</title>
+    <style>
+        :root {
+            --color-tierra: #8B4513;
+            --color-naranja: #E67E22;
+            --color-beige: #F5DEB3;
+            --color-marron: #A52A2A;
+            --color-verde: #2E8B57;
+            --color-cielo: #87CEEB;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--color-beige);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--color-tierra), var(--color-naranja));
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--color-beige);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ad4a74f9-3c7a-4307-a28e-0e59171ce783.png') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--color-naranja);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--color-tierra);
+            transform: translateY(-3px);
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--color-marron);
+            font-size: 2.5rem;
+        }
+        
+        .destinos {
+            background-color: white;
+        }
+        
+        .destinos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .destino-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .destino-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .destino-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .destino-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .destino-card:hover .destino-img img {
+            transform: scale(1.1);
+        }
+        
+        .destino-info {
+            padding: 1.5rem;
+        }
+        
+        .destino-info h3 {
+            color: var(--color-tierra);
+            margin-bottom: 0.5rem;
+        }
+        
+        .cultura {
+            background: linear-gradient(to right, var(--color-beige), #F0E68C);
+        }
+        
+        .cultura-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .cultura-text h3 {
+            color: var(--color-marron);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .cultura-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .galeria {
+            background-color: white;
+        }
+        
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .galeria-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .contacto {
+            background: linear-gradient(to right, var(--color-tierra), var(--color-marron));
+            color: white;
+        }
+        
+        .contacto-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .contacto-info h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .info-item i {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .contacto-form input,
+        .contacto-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        .contacto-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        footer {
+            background-color: var(--color-marron);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin: 1rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cultura-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Turismo Llanero</div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#destinos">Destinos</a></li>
+                    <li><a href="#cultura">Cultura</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Descubre la Magia de los Llanos</h1>
+            <p>Vive experiencias únicas en medio de la inmensidad de la llanura</p>
+            <a href="#destinos" class="btn">Explorar Destinos</a>
+        </div>
+    </section>
+
+    <!-- Destinos Section -->
+    <section id="destinos" class="destinos">
+        <div class="container">
+            <h2 class="section-title">Destinos Populares</h2>
+            <div class="destinos-grid">
+                <div class="destino-card">
+                    <div class="destino-img">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b0ea5a19-7b00-4f78-98d7-8995dd5352ac.png" alt="Paisaje llanero al atardecer con ganado y palmeras">
+                    </div>
+                    <div class="destino-info">
+                        <h3>Hatos Ganaderos</h3>
+                        <p>Vive la auténtica experiencia llanera en tradicionales hatos donde podrás participar en las labores de llano.</p>
+                        <a href="#" class="btn">Conocer más</a>
+                    </div>
+                </div>
+                
+                <div class="destino-card">
+                    <div class="destino-img">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6d43da3a-a503-45dd-9185-8e00e8fc962f.png" alt="Río cristalino rodeado de vegetación en los llanos">
+                    </div>
+                    <div class="destino-info">
+                        <h3>Ríos y Morichales</h3>
+                        <p>Disfruta de refrescantes baños en los cristalinos ríos y explora los misteriosos morichales llaneros.</p>
+                        <a href="#" class="btn">Conocer más</a>
+                    </div>
+                </div>
+                
+                <div class="destino-card">
+                    <div class="destino-img">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/00d6e6b5-0b19-4fbe-9406-a325d7edf6eb.png" alt="Festival llanero con jinetes y música tradicional">
+                    </div>
+                    <div class="destino-info">
+                        <h3>Festivales Llaneros</h3>
+                        <p>Participa en las coloridas fiestas y festivales donde la música, el baile y la equitación son protagonistas.</p>
+                        <a href="#" class="btn">Conocer más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultura Section -->
+    <section id="cultura" class="cultura">
+        <div class="container">
+            <h2 class="section-title">Cultura Llanera</h2>
+            <div class="cultura-content">
+                <div class="cultura-text">
+                    <h3>Tradición y Folclor</h3>
+                    <p>La cultura llanera es rica en tradiciones que se mantienen vivas generación tras generación. Desde la música del arpa, cuatro y maracas, hasta las destrezas del coleo y las faenas ganaderas.</p>
+                    <p>La gastronomía llanera es otro atractivo imperdible, con platos típicos como la ternera a la llanera, la mamona y las hayacas, que deleitarán tu paladar con sabores auténticos.</p>
+                    <p>El joropo, baile tradicional llanero, es una expresión cultural que muestra la elegancia, fuerza y romanticismo del pueblo llanero a través de sus zapateos y vuelos.</p>
+                    <a href="#" class="btn">Descubre más</a>
+                </div>
+                <div class="cultura-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e999f77d-be0e-400c-b46e-3b53497952ae.png" alt="Músicos llaneros tocando arpa, cuatro y maracas vistiendo trajes tradicionales">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería Section -->
+    <section id="galeria" class="galeria">
+        <div class="container">
+            <h2 class="section-title">Galería</h2>
+            <div class="galeria-grid">
+                <div class="galeria-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5f0945f0-ed3f-4d45-bcce-ca354a435c7f.png" alt="Atardecer en los llanos con siluetas de caballos y palmeras">
+                </div>
+                <div class="galeria-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0ace1220-86b0-47a0-892c-f95a3d1aaa76.png" alt="Jinete llanero arreando ganado en extensas praderas">
+                </div>
+                <div class="galeria-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d7a9a7be-a3a6-42c4-b707-5f4c9254e67f.png" alt="Arpa llanera decorada con detalles artesanales tradicionales">
+                </div>
+                <div class="galeria-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f94d8c8-db65-4931-876b-71c68e2d513f.png" alt="Artesanías llaneras tejidas en moriche y otros materiales naturales">
+                </div>
+                <div class="galeria-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ab9e8e53-855a-42f2-9dcb-4f29d2fdee2d.png" alt="Faena tradicional de ordeño en un hato llanero al amanecer">
+                </div>
+                <div class="galeria-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/280a522f-9775-4b77-a4a4-e856e2bd1d5f.png" alt="Pareja bailando joropo con trajes típicos en festival cultural">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contacto-container">
+                <div class="contacto-info">
+                    <h3>¿Listo para vivir la aventura llanera?</h3>
+                    <div class="info-item">
+                        <i>📧</i>
+                        <p>info@turismollanero.com</p>
+                    </div>
+                    <div class="info-item">
+                        <i>📞</i>
+                        <p>+57 321 123 4567</p>
+                    </div>
+                    <div class="info-item">
+                        <i>📍</i>
+                        <p>Villavicencio, Meta, Colombia</p>
+                    </div>
+                </div>
+                <div class="contacto-form">
+                    <form>
+                        <input type="text" placeholder="Nombre completo" required>
+                        <input type="email" placeholder="Correo electrónico" required>
+                        <input type="tel" placeholder="Teléfono">
+                        <textarea placeholder="Cuéntanos cómo podemos ayudarte"></textarea>
+                        <button type="submit" class="btn">Enviar mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>Turismo Llanero</h3>
+                <p>Descubre la inmensidad y calidez de la llanura y su gente</p>
+                <div class="social-links">
+                    <a href="#">📱</a>
+                    <a href="#">📸</a>
+                    <a href="#">📘</a>
+                    <a href="#">🎬</a>
+                </div>
+                <p>© 2023 Turismo Llanero. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+ 
